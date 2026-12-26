@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>'Pede Off HD — 消灭毛毛虫</title>
+  <meta name="description" content="2.5× 矢量高清重制版《消灭毛毛虫 / 'Pede Off》—— 支持手机与电脑自适应、自由调整场地大小、暂停/退出按钮、畅玩与无双×3模式及 9 种可叠加3级强化技能（含子弹追踪）。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="desk">
+    <div class="stage-shell" id="stageShell">
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="gameCanvas" width="1200" height="1200" aria-label="'Pede Off HD game canvas"></canvas>
+      </div>
+      <div class="stage-bar" id="stageBar">
+        <div class="bar-left">
+          <span class="game-badge">'Pede Off <em class="hd-tag">HD</em></span>
+          <div class="game-ctrl-group">
+            <button id="btnPause" class="bar-btn btn-ctrl-pause" type="button" disabled title="暂停 / 继续 (快捷键 P)">⏸ 暂停</button>
+            <button id="btnQuit" class="bar-btn btn-ctrl-quit" type="button" disabled title="退出本局并结算 (快捷键 Esc)">🚪 退出</button>
+          </div>
+          <span class="controls-hint">移动: 鼠标/触屏 · 按住射击 · <b>P</b>: 暂停 · <b>Esc</b>: 退出</span>
+        </div>
+        <div class="bar-right">
+          <div class="size-ctrl-group" title="调整场地大小（自动适配手机与电脑屏幕）">
+            <button id="btnSizeDown" class="bar-btn size-step-btn" type="button" aria-label="缩小场地">－</button>
+            <button id="btnSizeReset" class="bar-btn size-label-btn" type="button" title="点击切换预设尺寸 (100% / 85% / 70%)">场地 100%</button>
+            <button id="btnSizeUp" class="bar-btn size-step-btn" type="button" aria-label="放大场地">＋</button>
+          </div>
+          <button id="btnCollection" class="bar-btn" type="button" title="查看已收集的 36 国蝴蝶与成就">🦋 <span id="bflyCounter">0</span>/36</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3-Tier Power-Up Upgrade Modal -->
+  <div id="unlockModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="unlockTitle">3-Tier Power-Up Upgrades</h2>
+        <button id="closeUnlock" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p id="unlockDesc" class="modal-body-text">
+        9 种道具（含<strong>子弹追踪</strong>）支持 <strong>Lv.1 → Lv.2 → Lv.3</strong> 强化：所有计时技能初始 <strong>3s</strong>，时停升级为 <strong>+1s / +2s（3s → 4s → 6s）</strong>，其余技能升级为 <strong>×2（3s → 6s → 12s）</strong>，且<strong>所有效果均可同时叠加</strong>！
+      </p>
+      <div class="unlock-stats">
+        <span>当前 XP: <strong id="modalXpVal">0</strong></span>
+        <span id="modalItemStatus"></span>
+      </div>
+      <div id="modalTierBreakdown" class="tier-breakdown"></div>
+      <div class="modal-actions">
+        <button id="btnUnlockOne" class="btn-primary" type="button">免费升级至下一级</button>
+        <div class="tier-btn-row">
+          <button id="btnAllLv1" class="btn-accent" type="button">全道具 Lv.1</button>
+          <button id="btnAllLv2" class="btn-primary" type="button">全道具 Lv.2</button>
+          <button id="btnAllLv3" class="btn-gold" type="button">全道具 Lv.3</button>
+        </div>
+        <button id="btnResetUnlocks" class="btn-ghost" type="button">重置为自然 XP 进度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Butterfly Collection & Achievements Modal -->
+  <div id="collectionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="colTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="colTitle">Butterflies of the World (<span id="colCount">0</span>/36)</h2>
+        <button id="closeCollection" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="modal-sub">Tip: On the Title Screen, hover over the smiling flower in the <strong>'Pede Off</strong> logo to watch your collected butterflies fly into formation!</p>
+      <canvas id="bflyGridCanvas" width="444" height="270"></canvas>
+      <div class="ach-section">
+        <h3>Achievements</h3>
+        <div id="achList" class="ach-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
